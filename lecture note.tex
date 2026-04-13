@@ -1,0 +1,136 @@
+\documentclass[10pt,fleqn,a4paper]{jsarticle}
+\usepackage[dvipdfmx]{graphicx,color}
+\usepackage{ascmac,amsmath,amssymb,amstext}
+\usepackage{tikz,multicol,float,tikz-3dplot}
+\usetikzlibrary{positioning,intersections,calc,arrows.meta,math,angles,patterns}
+\usepackage{zogeny,ceo,comment}
+\newcommand{\ans}[1]{\mbox{\boldmath{$#1$}}}
+\renewcommand{\baselinestretch}{1.3} 
+\tdplotsetmaincoords{60}{110}%{xy平面からどれだけ上にいるか(90度から-90度)}{z軸中心にどれだけ左右に回転するか}
+\title{微積分B}
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\section{第一回}
+\ans{多変数関数}
+1.1 　1変数関数\\
+$y=x+1$について,$\begin{cases}
+    x=0\narabaa y=1\\
+    x=1\narabaa y=2\\
+    x=2\narabaa y=3\\
+    x:独立変数\\
+    y:xに関する従属変数
+\end{cases}$\\
+例1.1\\
+$f(x)=x+1\\
+f(x)=\sin x$\\
+例1.2\\
+$y^2=x$\\
+$\begin{cases}
+    x=1\narabaa y=\pm1\\
+    xに対して,yが2つ存在する.
+\end{cases}$\\
+\begin{itembox}
+[l]{定義1.1　(1変数関数の定義)}
+与えられた関係式において,独立変数$x$に対して,従属変数$y$がただ一つ存在するとき,$yをxの関数といい,y=f(x)$と表す.
+\end{itembox}\\
+1.2　2変数関数\\
+$z=x+y+1について,\\
+\begin{cases}
+   (x,y)=(0,0)\narabaa z=1\\
+   (x,y)=(1,0)\narabaa z=2\\
+   (x,y)=(0,1)\narabaa z=2\\
+   (x,y)=(1,1)\narabaa z=3. 
+\end{cases}$\\
+$x,y:独立変数\\
+z:xとyに関する従属変数.$\\
+\begin{itembox}
+    [l]{定義1.2　2変数関数の定義}
+    与えられた関係式において,独立変数$xとy$に対して,従属変数$z$がただ一つ存在するとき,$zをxとyの関数といい,z=f(x,y)$と表す.
+\end{itembox}\\
+上の例は,$f(x,y)=x+y+1$である.この授業では,$f(x,y)$の微分と積分について学習する.3変数関数$f(x,y,z)$についても同様に定義できる.
+$f(x,y)をf(x_1,x_2),f(x,y,z)をf(x_1,x_2,x_3)$と表すこともある.$f(x_1,x_2,x_3)をf(x)と表すこともできる.(x=(x_1,x_2,x_3))$\\
+1.3　ベクトル値関数.\\
+$(z_1,z_2)=(x+y,x^2+y^2)において,\\
+\begin{cases}
+    (x,y)=(0,0)\narabaa (z_1,z_2)=(0,0)\\
+    (x,y)=(1,0)\narabaa (z_1,z_2)=(1,1)\\
+    (x,y)=(0,1)\narabaa (z_1,z_2)=(1,1)\\
+    (x,y)=(1,1)\narabaa (z_1,z_2)=(2,2)
+\end{cases}\\$
+$x,y:独立変数$\\
+$z_1,z_2:xとyに関する従属変数.$\\
+\begin{itembox}
+    [l]{定義1.3　ベクトル値関数の定義}
+    与えられた関係式において,2つの独立変数$xとyに対して,従属ベクトル\ans{z}=(x,y)がただ一つ存在するとき,\ans{z}をxとyの
+    ベクトル値関数といい,\ans{z}=\ans{f}(x,y)と表す.$
+\end{itembox}\\
+上の例は,$\ans{f}(x,y)=(x+y,x^2+y^2)である.ベクトル値関数は,ベクトル場と言われることもある.ベクトル値関数はz=\ans{f}(t)の
+場合もある.$\\
+\newpage
+2　2変数関数の極限と連続\\
+2.1　点の収束\\
+\begin{itembox}
+    [l]{定義2.1　点の収束}
+    $点P(x,y)が点A(a,b)に収束するとは,|PA|=\sqrt{(x-a)^2+(y-b)^2}\to 0であることである.$
+\end{itembox}\\
+例2.1 $A(a,b)=O(0,0)とする.P(x,y)=\p{\frac{1}{\lambda},\frac{1}{\lambda}}(\lambda\geq1)とする.\\
+|PQ|=\sqrt{\frac{1}{\lambda^2}+\frac{1}{\lambda^2}}\to0(\lambda\to\infty)\\
+x=\frac{1}{\lambda},y=\frac{1}{\lambda}より,y=xに沿って原点に収束する.$\\\\
+\begin{tikzpicture}[scale=2]
+    \draw[->,>=Latex](0,0)--(1.3,0)node[right]{$x$};
+    \draw[->,>=Latex](0,0)--(0,1.3)node[above]{$y$};
+    \draw[thick](0,0)--(1,1);
+    \draw[dashed](0,1)--(1,1)--(1,0);
+    \node[above right]at(1,1){P(1,1)};
+\end{tikzpicture}
+例2.2 $A(a,b)=O(0,0)とする.P(x,y)=\p{\frac{1}{\lambda},\frac{1}{\lambda^2}}(\lambda\geq1)とする.\\
+|PQ|=\sqrt{\frac{1}{\lambda^2}+\frac{1}{\lambda^4}}\to0(\lambda\to\infty)\\
+x=\frac{1}{\lambda},y=\frac{1}{\lambda^2}より,y=x^2に沿って原点に収束する.$\\\\
+$一般に,(x,y)\to(a,b)の経路は無数にある.$\\\\
+2.2　2変数関数の極限\\
+\begin{itembox}
+    [l]{定義2.2　関数の極限}
+    $f(x,y);2変数関数.点(x,y)が点(a,b)に収束するとき,その経路に関わらずにf(x,y)が値cに収束するのであれば,f(x,y)は(a,b)で
+    極限が存在し,その極限はcであるという.また,\lim_{(x,y)\to(a,b)}f(x,y)=cと表す.$
+\end{itembox}\\
+Rem:この授業では,$(a,b)=(0,0)である.$\\\\
+\newpage
+Rem:1変数関数の極限の違い.\\
+1変数の極限は,右極限と左極限が一致すればよい.つまり,$\lim_{x\to a+0}f(x)=\lim_{x\to a-0}f(x)$\\\\
+2変数の極限は,原点への収束が多様なので,1変数より,遥かに複雑である.\\\\
+例2.3　(存在する)\\
+$f(x,y)=\dfrac{x^2+y^2}{\sqrt{x^2+y^2}+1},(a,b)=(0,0)とする.$\\
+\kai\\
+$x=r\cos\theta,y=r\sin\theta とする.x^2+y^2=r^2,(x,y)\to(0,0)より,r\to0$\\
+$\dfrac{x^2+y^2}{\sqrt{x^2+y^2}+1}=\dfrac{r^2}{r^2+1}\xrightarrow{r\to0}\ans{0}$\\
+Rem 極座標変換したことにより,外見上2変数関数が1変数関数に変形している.ただし,$\theta は変数なので2変数の極限である.$\\\\
+例2.4　(存在しない)\\
+$f(x,y)=\dfrac{x^2}{x^2+y^2},(a,b)=(0,0)とする.$\\
+\kai\\
+$x=r\cos\theta,y=r\sin\theta とする.$\\
+$\dfrac{x^2}{x^2+y^2}=\dfrac{r^2\cos^2\theta}{r^2}\xrightarrow{r\to0}\cos^2\theta　(\temarkua \theta の値で極限値が変わる)\\
+\ans{f(x,y)の極限は存在しない.}$
+\newpage
+2.3関数の連続\\
+\begin{itembox}
+    [l]{定義2.3　関数の連続}
+    $関数f(x,y)が次の三つの条件を満たすとき,f(x,y)は点(a,b)で連続であるという.$\\
+    \kakkoichi $f(x,y)は点(a,b)で定義されている.$\\
+    \kakkoni $\lim_{(x,y)\to(a,b)}f(x,y)が存在する.$\\
+    \kakkosan $\lim_{(x,y)\to(a,b)}f(x,y)=f(a,b)$
+\end{itembox}\\\\
+例2.5\\
+$f(x,y)=\begin{cases}
+    \frac{xy}{\sqrt{x^2+y^2}}　(x,y)\neq(0,0)\\
+    0　　　　　　(x,y)=(0,0)
+\end{cases}$
+が原点で連続であるかどうか調べる.\\
+\kai\\
+$\frac{xy}{\sqrt{x^2+y^2}}=\frac{r^2\cos\theta\sin\theta}{r}=r\cos\theta\sin\theta=0=f(0,0)\\
+\Y \ans{f(x,y)は原点で連続である.}$\\
+Rem：$\lim_{(x,y)\to(0,0)}f(x,y)の値とf(0,0)の値を比較して,等しければ連続である.そうでなければ連続でない.$\\
+\ba{1}.次の極限を求めよ.\\
+\kakkoichi $\lim_{(x,y)\to(0,0)}\dfrac{x^2+xy+y^2}{x^2+y^2}$
+\end{document}
