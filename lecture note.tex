@@ -12,7 +12,7 @@
 \maketitle
 \tableofcontents
 \newpage
-\section{第一回}
+\section{第1回}
 \ans{多変数関数}
 1.1 　1変数関数\\
 $y=x+1$について,$\begin{cases}
@@ -133,4 +133,94 @@ $\frac{xy}{\sqrt{x^2+y^2}}=\frac{r^2\cos\theta\sin\theta}{r}=r\cos\theta\sin\the
 Rem：$\lim_{(x,y)\to(0,0)}f(x,y)の値とf(0,0)の値を比較して,等しければ連続である.そうでなければ連続でない.$\\
 \ba{1}.次の極限を求めよ.\\
 \kakkoichi $\lim_{(x,y)\to(0,0)}\dfrac{x^2+xy+y^2}{x^2+y^2}$
+\newpage
+\section{第2回}
+\begin{itembox}
+    [l]{定理1　偏微分係数}
+    $f(x,y):関数.\lim_{h\to0}\dfrac{f(a+h,b)-f(a,b)}{h}が存在するのであれば,この極限をf(x,y)の(a,b)におけるxに関する偏微分係数といい\dfrac{\partial f}{\partial x}(a,b)や
+    f(a,b)と表す.また,yについての偏微分係数についても同様.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定義2 　偏微分}
+    $\dfrac{\partial f}{\partial x}(x,y)やf_x(x,y)をf(x,y)のxに関する偏微分または偏導関数という.$
+\end{itembox}\\
+Rem:1変数関数の微分で培ったテクニックは2変数関数の微分でも使うことができる.(積,商,合成関数...)\\
+例:$f(x,y)=x^2+y^2+1に対して,f_x(x,y),f_y(x,y)を求める.$\\
+\kai\\
+$f_x=\dfrac{\partial}{\partial x}(x^2+y^2+1)=\ans{2x}$\\
+$f_y=\dfrac{\partial }{\partial y}(x^2+y^2+1)=\ans{2y}$\\\\
+1.2　2階偏微分\\
+\begin{itembox}
+    [l]{定理3　2階偏微分}
+    $f:関数\\
+    fのxに関する偏微分f_xが,xに関して偏微分可能な場合,f_xのxに関する偏微分を\dfrac{\partial ^2f}{\partial x^2},f_{xx}と表す.$\\
+    また,$f_xがyに関して偏微分可能な場合,f_xのyに関する偏微分をf_{xy},\dfrac{\partial^2f}{\partial x\partial y}と表す.$\\
+    $f_{xx},f_{yy},f_{xy},f_{yx}を総称して2階偏微分という.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理2}
+    $f_{xy},f_{yx}が連続ならばf_{xy}=f_{yx}である.$
+\end{itembox}
+\newpage
+例:$f(x,y)=x^3y^4について2階偏微分を求める.$\\
+\kai\\
+$f_x=3x^2y^4　f_y=4y^3x^3より,$
+\begin{align*}
+    f_{xy}&=f_{yx}=\ans{12x^2y^3}\\
+    f_{xx}&=\ans{6xy^4}\\
+    f_{yy}&=\ans{12y^2x^3}
+\end{align*}\\
+1.3　高階偏微分\\
+\begin{itembox}
+    [l]{定義4　3階偏微分}
+    $f:関数$\\
+    $f_{xx}がxに関して偏微分可能な場合,f_{xx}のxに関する偏微分をf_{xxx}と書く.$\\
+    また,$f_{xx}がyに関して偏微分可能な場合,f_{xx}のyに関する偏微分をf_{xxy},\dfrac{\partial^3f}{\partial y\partial^2x}と表す.$\\
+    $f_{xxx},f_{xxy},f_{xyx},f_{yxx},f_{xyy},f_{yxy},f_{yyx},f_{yyy}を総称して3階偏微分と呼ぶ.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理2}
+    $f_{xxy},f_{xyx},f_{yxx}が連続ならば,f_{xxy}=f_{xyx}=f_{yxx}である.$\\
+    $f_{yyx},f_{yxy},f_{xyy}が連続ならば,f_{yyx}=f_{yxy}=f_{xyy}である.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理5}
+    $f：関数$\\
+    $fがxとyに関してn階偏微分可能な場合,それを\dfrac{\partial^nf}{\partial x^a\partial y^b}と書き,fのn階偏微分という.
+    ただし,a+b=nである.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定義6 $C^m級関数$}
+    $f(x,y):n階偏微分可能な関数で,全ての偏微分が連続であるとする.$\\
+    このとき,$f(x,y)はn階連続微分可能といい,C^m級関数であるという.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理3}
+    $f(x,y)がC^m級関数である場合,f_{xy}=f_{yx},f_{yxx}=f_{xyx}=f_{xxy}が全ての偏微分に関して成立する.$
+\end{itembox}\\
+1.4　合成関数の偏微分\\
+\begin{itembox}
+    [l]{定義8　2変数関数の合成関数}
+    $g(x,y):スカラー値関数,\ans{f}(x,y):ベクトル値関数$\\
+    $g\circ\ans{f}(x,y)=g\p{\ans{f}(x,y)}=g\p{f_1(x,y),f_2(x,y)}をg(x,y)と\ans{f}(x,y)の合成関数という.$
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理5　合成関数の偏微分}
+    $g(x,y):xとyに関して偏微分可能,\ans{f}(u,v):uとvに関して偏微分可能$\\
+    $z=g\circ\ans{f}のuとvによる偏微分は以下の通りである.$\\
+    $\dfrac{\partial z}{\partial u}=\dfrac{\partial z}{\partial x}\cdot\dfrac{\partial x}{\partial u}+\dfrac{\partial z}{\partial y}\cdot\dfrac{\partial y}{\partial u}$\\
+    $\dfrac{\partial z}{\partial v}=\dfrac{\partial z}{\partial x}\cdot\dfrac{\partial x}{\partial v}+\dfrac{\partial z}{\partial y}\cdot\dfrac{\partial y}{\partial v}\p{\temarkua 合成関数の微分公式}$
+\end{itembox}\\
+例:$z=f(x,y)=\arctan\p{\frac{y}{x}},x=u^2-v^2,y=2uvとする.\dfrac{\partial z}{\partial u}と\dfrac{\partial z}{\partial v}を求めよ.$\\
+\kai
+\begin{align*}
+   f_x&=\dfrac{1}{1+\p{\frac{y}{x}}^2}\cdot\p{\frac{y}{x}}_x=\dfrac{-y}{x^2+y^2}=(頑張って計算)=\dfrac{-2uv}{u^4+2u^2v^2+v^4}\\
+   f_y&=(頑張って計算)=\dfrac{u^2-v^2}{\p{u^2+v^2}^2}\\
+   \dfrac{\partial x}{\partial u}&=2u,\dfrac{\partial y}{\partial u}=2v\\
+\end{align*}
+$答え\cdots \dfrac{\partial z}{\partial u}=\ans{\dfrac{-2v}{u^2+v^2}}$\\\\
+$\dfrac{\partial z}{\partial v}=
+\dfrac{\partial z}{\partial x}\cdot\dfrac{\partial z}{\partial v}+\dfrac{\partial z}{\partial y}\cdot\dfrac{\partial y}{\partial v}より,頑張って計算することにより,$\\
+答え$\cdots\dfrac{\partial z}{\partial v}=\ans{\dfrac{2u}{u^2+v^2}}$
+
 \end{document}
