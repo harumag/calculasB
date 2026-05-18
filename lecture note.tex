@@ -222,5 +222,116 @@ $答え\cdots \dfrac{\partial z}{\partial u}=\ans{\dfrac{-2v}{u^2+v^2}}$\\\\
 $\dfrac{\partial z}{\partial v}=
 \dfrac{\partial z}{\partial x}\cdot\dfrac{\partial z}{\partial v}+\dfrac{\partial z}{\partial y}\cdot\dfrac{\partial y}{\partial v}より,頑張って計算することにより,$\\
 答え$\cdots\dfrac{\partial z}{\partial v}=\ans{\dfrac{2u}{u^2+v^2}}$
+\newpage
+\section{第5回：2変数関数の極値}
+\subsection{1変数の場合の極値}
+\begin{itembox}
+    [l]{定義 1}
+    $\bullet$関数$f(x)$がある点$a$において,極大であるとは,$x=aの近くでは,どのxに対してもf(a)>f(x)(x\neq a)$であることである.また,$f(a)$を
+    極大値という.\\
+    $\bullet$関数$f(x)$がある点$b$において,極小であるとは,$x=bの近くでは,どのxに対してもf(b)<f(x)(x\neq b)$であることである.また
+    $f(b)$を極小値という.\\
+    極大値と極小値をまとめて極値という.
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理 1(極値の求め方)}
+    $f^\prime(x)=0を解く\narabaa f^{\prime\prime}(x)>0ならば極小である.$\\
+    $f^\prime(x)=0を解く\narabaa f^{\prime\prime}(x)<0ならば極大である.$\\
+    $f^\prime(x)=0を解く\narabaa f^{\prime\prime}(x)=0ならば判別不可能である.$
+\end{itembox}
+\newpage
+\begin{itembox}
+    [l]{定義 2}
+    $\bullet$関数$f(x,y)$がある点$(a,b)$において,極大であるとは,$(a,b)$の近くではどの$(x,y)$に対しても$f(a,b)>f(x,y)\p{(x,y)\neq(a,b)}$であること
+    である.また,$f(a,b)$を極大値という.\\
+    $\bullet$関数$f(x,y)$がある点$(c,d)$において,極小であるとは,$(c,d)$の近くではどの$(x,y)$に対しても$f(c,d)<f(x,y)\p{(x,y)\neq(c,d)}$であること
+    である.また,$f(c.d)$を極小値という.
+\end{itembox}\\
+\begin{itembox}
+    [l]{定義 3}
+    $f(x,y):関数$\\
+    $f(x,y)_x=0かつf_y(x,y)=0$を満たす$(x,y)$を停留点という.
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理 2}
+    関数$f(x,y)$が点$(a,b)$において極値である.$\narabaa$関数$f(x,y)$は点$(a,b)$において停留点である.
+\end{itembox}\\
+\chud :鞍点\\
+ある方向に関しては極大であり, また別の方向に関しては極小であるような点を鞍点という.\\
+\begin{itembox}
+    [l]{定義 4(hessian)}
+    $H(x,y)=\begin{vmatrix}
+        f_{xx} & f_{xy}\\
+        f_{yx} & f_{yy}
+    \end{vmatrix}$とおく.この関数をhessian(ヘッセ行列の行列式)と呼ぶ.
+\end{itembox}\\
+\begin{itembox}
+    [l]{定理 3}
+    関数$f(x,y)$を点$(a,b)$の近くで2階偏微分可能であるとする.\\
+    \kakkoichib $H(x,y)>0かつf_{xx}(a,b)>0\narabaa f(a,b)は極小値である.$\\
+    \kakkonib $H(x,y)>0かつf_{xx}(c,d)<0\narabaa f(c,d)は極大値である.$\\
+    \kakkosanb $H(x,y)<0\narabaa 極値なし.$\\
+    \kakkoshib $H(x,y)=0\narabaa 判別不可能$
+\end{itembox}
+\newpage
+\reidai $f(x,y)=x^2+y^2の極値を求める.$\\
+\kai\\
+$\begin{cases}
+    f_x=2x=0\\
+    f_y=2y=0
+\end{cases}\narabaa x=y=0$\\
+$(x,y)=(0,0)$は停留点.\\\\
+$H(x,y)=\begin{vmatrix}
+    f_{xx}&f_{xy}\\
+    f_{yx} & f_{yy}
+\end{vmatrix}=\begin{vmatrix}
+    2&0\\
+    0&2
+\end{vmatrix}=4>0$であり,$f_{xx}(0,0)=2>0$なので,\\\\$\ans{f(x,y)は(0,0)で極小値0を取る.}$\\
+\reidai $f(x,y)=x^2+y^2+xy-4x-5y+4$の極値を求める.\\
+\kai\\
+$f_x=2x+y-4,f_{xx}=2,f_y=2y+x-5,f_{yy}=2$なので,\\
+$\begin{cases}
+    2x+y=4\\
+    x+2y=5
+\end{cases}\doti\begin{cases}
+    x=1\\
+    y=2
+\end{cases}$は停留点.\\\\
+$H(x,y)=\begin{vmatrix}
+    2&1\\
+    1&2
+\end{vmatrix}=3>0かつf_{xx}(1,2)=2>0$なので,\\\\$\ans{関数f(x,y)は(x,y)=(1,2)で極小値-3を取る.}$\\
+\reidai $f(x,y)=x^2+y^2+xy+4x+5y+5の極値を求める.$\\
+\kai\\
+$f_x=2x+y+4,f_{xx}=2,f_y=2y+x+5,f_{yy}=2$なので,\\
+$\begin{cases}
+    2x+y=-4\\
+    x+2y=-5
+\end{cases}\doti\begin{cases}
+    y=-2\\
+    x=-1
+\end{cases}$は停留点.\\\\
+$H(x,y)=\begin{vmatrix}
+    2&1\\
+    1&2
+\end{vmatrix}=3>0$かつ$f_{xx}(-1,-2)=2>0$\\\\
+$\Y \ans{f(x,y)は(x,y)=(-1,-2)で極小値-2をとる.}$
+\newpage
+\noindent\reidai$f(x,y)=2x^2-xy+y^2-5x-4y+6=0$の極値を求める.\\
+\kai\\
+$f_x=4x-y-5,f_{xx}=4,f_y=-x+2y-4,f_{yy}=2$なので,\\
+$\begin{cases}
+4x-y=5\\
+-x+2y=4
+\end{cases}\doti\begin{cases}
+ x=2\\
+ y=3   
+\end{cases}$よって,$(x,y)=(2,3)は停留点.$\\\\
+$H(x,y)=\begin{vmatrix}
+    4&-1\\
+    -1&2
+\end{vmatrix}=9>0$かつ$f_{xx}(2,3)=4>0なので$\\\\
+$\ans{関数f(x,y)は(x,y)=(2,3)で極小値-5をとる.}$
 
 \end{document}
