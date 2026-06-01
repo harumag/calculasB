@@ -333,5 +333,75 @@ $H(x,y)=\begin{vmatrix}
     -1&2
 \end{vmatrix}=9>0$かつ$f_{xx}(2,3)=4>0なので$\\\\
 $\ans{関数f(x,y)は(x,y)=(2,3)で極小値-5をとる.}$
-
+\newpage
+\section{第8回：重積分}
+\begin{itembox}
+    [l]{定義1　積分の定義}
+    $\dint{a}{b}f(x)dx=\lim_{n\to\infty}\dfrac{b-a}{n}\wa{k=0}{n}f\p{a+\dfrac{b-a}{n}\cdot k}$と定義する.
+\end{itembox}
+Rem:区間が等分でなくても右辺の極限が存在する場合に$f(x)$は閉区間[$a,b$]上積分可能である.\\
+\begin{itembox}
+    [l]{定義2 微分積分学の基本定理}
+    $f(x):区間[a,b]上の連続関数.$\\
+    $F(x):f(x)の原始関数\p{F^\prime(x)=f(x)}$\\
+    このとき,\\
+    $\dint{a}{b}f(x)dx=\tint{F(x)}{a}{b}=F(b)-F(a)$\\
+    である.
+\end{itembox}
+Rem:現在では,難しい極限を求めるためにこの定理が用いられる.それを区分求積法という.\\
+Rem:原始関数を求めることを不定積分という.\\\\
+{\large$\bullet$ 2変数関数の積分}\\
+\begin{tikzpicture}
+    \draw[->,>=Latex](0,0)--(4,0)node[right]{$x$};
+    \draw[->,>=Latex](0,0)--(0,4)node[above]{$y$};
+    \draw(2,2)circle[radius=1]node[right]{$\Omega$};
+    \draw[help lines,thick](1,1)grid(3,3);
+    \node at(1.5,2){$P_{ij}$};
+    \filldraw(2,2)circle(2pt);
+\end{tikzpicture}
+$\Omega:積分する領域$\\
+$P_{ij}:分割の格子点の座標.$\\
+$\wa{ij=1}{n}f\p{P_{ij}}\cdot\dfrac{b-a}{n}\cdot\dfrac{d-c}{n}:図の長方形上の四角柱の体積の総和$\\
+$\lim_{n\to\infty}\wa{ij=1}{n}f\p{P_{ij}}\cdot\dfrac{b-a}{n}\cdot\dfrac{d-c}{n}$:求めるべき部分の体積\\
+\begin{itembox}
+    [l]{定義2 長方形A上の2重積分の定義}
+    $\intop\dint{A}{}f(x,y)dxdy=\lim_{n\to\infty}\wa{ij=1}{n}f\p{P_{ij}}\cdot\dfrac{b-a}{n}\cdot\dfrac{d-c}{n}$と定義する
+.
+\end{itembox}\\
+\begin{itembox}
+    [l]{定義3(領域$\Omega 上の2重積分$)}
+    $f(x,y):\Omega$上の関数\\
+    $\tilde{f}(x,y)=\begin{cases}
+        f(x,y)　(x,y)\in\Omega\\
+        0　　　　(x,y)\in A\not\Omega
+    \end{cases}$\\
+    とおく.\\
+    $\int\dint{\Omega}{}f(x,y)dxdy=\int\dint{A}{}\tilde{f}(x,y)dxdy$\\
+    と定義する.\\
+    これを,$f(x,y)$の領域$\Omega$上の2重積分と呼ぶ.
+\end{itembox}\\\\
+1.3長方形領域における2重積分\\
+\begin{itembox}
+    [l]{定理2　長方形領域における2重積分}
+    $\Omega=\B{(x,y)|a\leq x\leq b,c\leq y\leq d},$\\
+    $f(x,y):\Omega$上の2変数関数\\
+    このとき,\\
+    $\int\dint{\Omega}{}f(x,y)dxdy=\dint{c}{d}\p{\dint{a}{b}f(x,y)dx}dy=\dint{a}{b}\p{\dint{c}{d}f(x,y)dy}dx$\\
+    である.
+\end{itembox}
+Rem:この定理は,長方形領域のみで成立する.
+\newpage
+\reidai$\Omega=\B{(x,y)|0\leq x\leq1,0\leq y\leq2}$とする.このとき,$\int\dint{\Omega}{}x^2ydxdyを求める.$\\
+\kai
+\begin{align*}
+    (与式)&=\dint{0}{1}\p{\dint{0}{2}x^2ydy}dx=\dint{0}{1}\p{\tint{\frac{1}{2}x^2y^2}{0}{2}}dx\\
+    &=2\dint{0}{1}x^2dx=2\tint{\dfrac{1}{3}x^3}{0}{1}\\
+    &=\ans{\dfrac{2}{3}}
+\end{align*}
+\reidai$\Omega=\B{(x,y)|0\leq x\leq1,0\leq y\leq2}$とする.このとき,$\int\dint{\Omega}{}xy^2dxdyを求める.$\\
+\kai\\
+\begin{align*}
+    (与式)&=\dint{0}{2}\p{\dint{0}{1}xy^2dx}dy=\dint{0}{2}\p{\tint{\frac{1}{2}x^2y^2}{0}{1}}dy\\
+    &=\cdots=\ans{\dfrac{4}{3}}
+\end{align*}
 \end{document}
