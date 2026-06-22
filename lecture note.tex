@@ -404,4 +404,67 @@ Rem:この定理は,長方形領域のみで成立する.
     (与式)&=\dint{0}{2}\p{\dint{0}{1}xy^2dx}dy=\dint{0}{2}\p{\tint{\frac{1}{2}x^2y^2}{0}{1}}dy\\
     &=\cdots=\ans{\dfrac{4}{3}}
 \end{align*}
+\newpage
+\section{第n回6.15(月)}
+\begin{itembox}
+    [l]{定理1}
+    $xy$平面の領域$\Omega$が以下のように2通りで表せるとする.\\
+    $\Omega=\B{(x,y)|a\leq x\leq b,g_1(x)\leq y\leq g_2(x)}=\B{(x,y)|h_1(y)\leq x\leq h_2(y),c\leq y\leq d}$\\
+    このとき,$\Omega$上の関数$f(x,y)$の2重積分において,\\
+    $\int\dint{}{\Omega}f(x,y)dxdy=\dint{a}{b}\p{\dint{g_1(x)}{g_2(x)}f(x,y)dy}dx(yで先に積分)\\
+    =\dint{c}{d}\p{\dint{h_1(y)}{h_2(y)}f(x,y)dx}dy(xで先に積分)$\\
+    が成立する.\\
+    これを積分の順序交換という.
+\end{itembox}
+例題 以下の重積分を計算せよ.\\
+$\dint{0}{\sqrt{\pi}}\p{\dint{x}{\sqrt{\pi}}\sin y^2dy}dx$\\
+\kai\\
+(step1)$\Omega$を図示する.$x\leq y\leq\sqrt{\pi} ,0\leq x\leq\sqrt{\pi}$\\
+\begin{center}
+    \begin{tikzpicture}
+        \draw[->,>=Latex](0,0)--(4,0)node[right]{$x$};
+        \draw[->,>=Latex](0,0)--(0,4)node[above]{$y$};
+        \draw[domain=-0.5:4,thick]plot(\x,{\x})node[above]{$y=x$};
+        \draw[domain=-0.5:4,thick]plot(\x,{sqrt(3.14)})node[right]{$y=\sqrt{\pi}$};
+    \end{tikzpicture}
+\end{center}
+(step2)$\Omega$を式でかく.($x=h(y)$の形で表す.)\\
+$\Omega=\B{(x,y)|0\leq y\leq \sqrt{\pi},0\leq x\leq y}$\\
+(step3)積分を計算する.\\
+$\dint{0}{\sqrt{\pi}}\p{\dint{x}{\sqrt{\pi}}\sin y^2dy}dx=\dint{0}{\sqrt{\pi}}\p{\dint{0}{y}\sin y^2dx}dy\\
+=(代入計算)=\dint{0}{\sqrt{\pi}}y\sin y^2dy=\dint{0}{\sqrt{\pi}}\dfrac{1}{2}\p{-\cos y^2}^\prime=\ans{1}$\\\\
+問1次の重積分について以下の問いに答えよ.\\
+$\dint{0}{1}\p{\dint{0}{2x}f(x,y)dy}dx$\\
+\kakkoichi 積分の順序を交換せよ.\\
+\kakkoni $f(x,y)=e^{\frac{1}{2}y^2-2y}$として重積分を計算せよ.\\
+\kai\\
+\kakkoichib(step1)$\Omega$を図示する.\\
+$0\leq y\leq2x,0\leq x\leq1,y=2x\narabaa x=\dfrac{y}{2}$\\
+(step2)$\Omega$を式でかく.\\
+$\Omega=\B{(x,y)|0\leq y\leq2,\frac{y}{2}\leq x\leq1}$\\
+(step3)積分の順序を交換する.\\
+$\dint{0}{1}\p{\dint{0}{2x}f(x,y)dy}dx=\dint{0}{2}\p{\dint{\frac{y}{2}}{1}f(x,y)dx}dy$\\
+\kakkonib\begin{align*}
+    I&=\dint{0}{2}\p{\dint{\frac{y}{2}}{1}e^{\frac{1}{2}y^2-2y}dx}dy\\
+    &=\dint{0}{2}\p{1-\frac{y}{2}}e^{\frac{1}{2}y^2-2y}dy\\
+    &=\dint{0}{2}-\frac{1}{2}\p{e^{\frac{1}{2}y^2-2y}}^\prime dy\\
+    &=\ans{\dfrac{1}{2}\p{1-e^{-2}}}
+\end{align*}\\
+問2次の重積分について以下の問いにこたえよ.\\
+\kakkoichi 重積分の順序交換をせよ.\\
+\kakkoni $f(x,y)=\sqrt{-\frac{1}{2}y^2+y}$として重積分を計算せよ.
+\newpage
+\section{6月22日}
+1.重積分の順序交換\\
+1.1変数変換\\
+\begin{itembox}
+    [l]{定理1}
+    $(x,y)=\ans{g}(u,v)=(g_1(u,v),g_2(u,v))はC^1級とする.$\\
+    $uv平面の閉領域Eがxy平面の閉領域\Omega に(x,y)=\ans{g}(u,v)によって1対1に写されるとする.さらに,$\\
+    $J(u,v)=\Det<0,1>[g_{1u},g_{1v},g_{2u},g_{2v}]\neq0$\\
+    であるとする.このとき$\Omega$上の連続関数において以下が成立する.\\
+    $\int\dint{\Omega}{}f(x,y)dxdy=\int\dint{E}{}g(u,v)\left|J(u,v)\right|dudv$
+\end{itembox}
+\fbox{$xy$平面の任意の点}$\xrightarrow{(u,v)=\ans{g}^{-1}(x,y)}$\fbox{$uv$平面の任意の点}\\
+\fbox{$xy$平面の任意の点}$\xleftarrow{(u,v)=\ans{g}(x,y)}$\fbox{$uv$平面の任意の点}
 \end{document}
